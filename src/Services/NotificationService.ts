@@ -1,11 +1,15 @@
 import {inject , injectable} from "tsyringe";
 import EmailService from "./EmailService";
 
+interface INotificationService {
+    sendNotification(email: string , message: string): void;
+}
+
 @injectable() 
-export default class NotificationService {
-    constructor(@inject(EmailService) private emailService : EmailService){}
+export default class NotificationService implements INotificationService {
+    constructor(@inject(EmailService) private _emailService : EmailService){}
 
     sendNotification(email: string , message: string) {
-        this.emailService.sendEmail(email, "Notification", message);
+        this._emailService.sendEmail(email, "Notification", message);
     }
 }
